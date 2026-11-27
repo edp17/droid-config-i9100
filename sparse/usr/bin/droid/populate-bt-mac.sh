@@ -13,5 +13,14 @@
 #  GNU General Public License for more details.
 #
 
-# Populate real BT mac address
-cat /efs/bluetooth/bt_addr > /etc/firmware/btmac
+# Populate real BT MAC address
+BT_ADDR="/efs/bluetooth/bt_addr"
+BT_DEST="/etc/firmware/btmac"
+
+if [ ! -s "$BT_ADDR" ]; then
+    echo "Bluetooth MAC address unavailable: $BT_ADDR" >&2
+    exit 1
+fi
+
+cat "$BT_ADDR" > "${BT_DEST}.tmp" &&
+    mv -f "${BT_DEST}.tmp" "$BT_DEST"

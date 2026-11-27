@@ -27,7 +27,7 @@ Requires: libngf-qt5-qtfeedback
 Requires: qt5-plugin-generic-evdev
 
 Requires: pulseaudio-modules-droid
-##Requires: pulseaudio-modules-droid-glue
+Requires: audiosystem-passthrough-dummy-af
 # for audio recording to work:
 Requires: qt5-qtmultimedia-plugin-mediaservice-gstmediacapture
 
@@ -75,10 +75,9 @@ Requires: jolla-mediaplayer-radio
 #Requires: nfcd-binder-plugin
 #Requires: jolla-settings-system-nfc
 
-# install stuff for bluetooth
-Requires: broadcom-bluetooth
-Requires: bluetooth-rfkill-event
-##Requires: bluetooth-rfkill-event-configs-mer
+# For bluetooth
+Requires: broadcom-bluetooth-bluez5
+Requires: bluetooth-rfkill-event-hciattach
 
 %description -n patterns-sailfish-device-adaptation-i9100
 Pattern with packages for i9100 HW Adaptation
