@@ -8,7 +8,7 @@ Requires: droid-config-i9100-pulseaudio-settings
 Requires: droid-config-i9100-policy-settings
 Requires: droid-config-i9100-preinit-plugin
 Requires: droid-config-i9100-flashing
-Requires: droid-config-i9100-bluez4
+Requires: droid-config-i9100-bluez5
 Requires: droid-hal-version-i9100
 
 # Hybris packages
@@ -28,8 +28,6 @@ Requires: qt5-plugin-generic-evdev
 
 Requires: pulseaudio-modules-droid
 ##Requires: pulseaudio-modules-droid-glue
-#edp17- for bluez4
-Requires: pulseaudio-modules-bluez4
 # for audio recording to work:
 Requires: qt5-qtmultimedia-plugin-mediaservice-gstmediacapture
 
