@@ -1,6 +1,6 @@
 AUTHOR=edp17
 EMAIL=edp17@protonmail.com
-BROKEN=Screen refresh issue when typing text in
+BROKEN=
 FEATURES=v5.1 is under development
 DEVICE=Galaxy S2
 URL=https://xdaforums.com/t/sailfish-os-for-the-samsung-galaxy-s2-i9100.4052915/
