@@ -1,0 +1,19 @@
+[Unit]
+Description=Galaxy S2 CPU shutdown preparation
+After=user@100000.service
+After=systemd-logind.service systemd-user-sessions.service
+After=connman.service ofono.service bluetooth.service
+After=wpa_supplicant.service mce.service dsme.service
+After=droid-hal-init.service
+ConditionPathExists=/sys/module/stand_hotplug/parameters/lock
+ConditionPathExists=/sys/devices/system/cpu/cpu1/online
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/true
+ExecStop=/usr/bin/droid/i9100-shutdown-prepare.sh
+TimeoutStopSec=15s
+
+[Install]
+WantedBy=multi-user.target
