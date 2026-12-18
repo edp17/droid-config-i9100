@@ -1,0 +1,28 @@
+#!/bin/sh
+
+set -eu
+
+SYS=/sys/block/zram0
+DEV=/dev/zram0
+SIZE=268435456
+
+# Never reformat an active swap device.
+if awk '$1 == "/dev/zram0" { found=1 }
+        END { exit !found }' /proc/swaps; then
+    echo "ZRAM swap is already active"
+    exit 0
+fi
+
+# Do not overwrite an existing inactive ZRAM configuration.
+if [ "$(cat "$SYS/initstate")" != "0" ] ||
+   [ "$(cat "$SYS/disksize")" != "0" ]; then
+    echo "ZRAM already configured; refusing to reinitialise"
+    exit 1
+fi
+
+echo "$SIZE" > "$SYS/disksize"
+
+/sbin/mkswap "$DEV"
+/sbin/swapon "$DEV"
+
+echo "i9100: 256 MiB ZRAM swap enabled"

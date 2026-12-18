@@ -1,0 +1,13 @@
+[Unit]
+Description=Galaxy S II compressed RAM swap
+After=systemd-udev-trigger.service
+ConditionPathExists=/sys/block/zram0/disksize
+ConditionPathExists=/dev/zram0
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/i9100-zram-setup
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
