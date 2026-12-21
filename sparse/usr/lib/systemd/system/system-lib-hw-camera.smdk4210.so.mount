@@ -1,0 +1,15 @@
+[Unit]
+Description=Galaxy S II patched camera.smdk4210.so
+Requires=system.mount
+After=system.mount
+Before=local-fs.target droid-hal-init.service
+
+[Mount]
+What=/usr/libexec/droid-hybris/system/lib/hw/camera.smdk4210.so
+Where=/system/lib/hw/camera.smdk4210.so
+Type=none
+Options=ro,bind
+TimeoutSec=5
+
+[Install]
+WantedBy=local-fs.target
